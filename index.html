@@ -71,11 +71,18 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 .ag-liens { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem; }
 .ag-liens .btn { flex: 1 1 12rem; }
 
-/* Conseil */
-.conseil { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
-.btn-travaux { width: 100%; background: transparent; color: var(--encre-douce); border: 2px dashed #b9ad97; cursor: not-allowed; }
-.badge { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px; background: #f4e3bf; color: #6b4300; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.badge svg { width: .95rem; height: .95rem; }
+/* Comité */
+.comite details { border-radius: .75rem; background: var(--nuit); color: var(--papier); overflow: hidden; }
+.comite summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.75rem; padding: .8rem 1.4rem; font-size: 1.2rem; font-weight: 600; transition: background-color .15s; }
+.comite summary::-webkit-details-marker { display: none; }
+.comite summary:hover { background: var(--nuit-fonce); }
+.comite summary:focus-visible { outline: 3px solid var(--laiton); outline-offset: -6px; border-radius: .75rem; }
+.comite summary svg { width: 1.25rem; height: 1.25rem; flex: none; transition: transform .2s; }
+.comite details[open] summary svg { transform: rotate(180deg); }
+.comite-liste { list-style: none; margin: 0; padding: .4rem 1rem 1.6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.6rem, 1fr)); gap: 1.3rem .5rem; }
+.comite-liste li { display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; font-size: .95rem; font-weight: 600; line-height: 1.25; }
+.comite-initiales { display: flex; align-items: center; justify-content: center; width: 5rem; height: 5rem; border-radius: 50%; border: 2px solid var(--laiton); background: #2a3754; color: #d9bf8c; font-family: var(--serif); font-size: 1.9rem; font-style: italic; letter-spacing: .02em; }
+.comite-liste img { display: block; width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--laiton); background: #2a3754; }
 
 /* Avis aux occupants : une bande courte en haut de page */
 .avis { display: flex; flex-direction: column; gap: .6rem; }
@@ -94,7 +101,8 @@ footer p { margin: .2rem 0; }
   .ag { padding: 2rem 2.2rem 1.8rem; }
   .ag::before { left: 2.2rem; right: 2.2rem; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (min-width: 40rem) { .comite-liste img, .comite-initiales { width: 5.75rem; height: 5.75rem; } }
+@media (prefers-reduced-motion: reduce) { .btn, .comite summary, .comite summary svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -203,11 +211,20 @@ footer p { margin: .2rem 0; }
     </div>
   </section>
 
-  <section class="conseil" aria-label="Conseil de copropriété">
-    <button class="btn btn-travaux" type="button" disabled aria-describedby="conseil-travaux">Le conseil de copropriété</button>
-    <p style="margin: 0; text-align: center"><span class="badge" id="conseil-travaux">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5h.01"/></svg>
-      En travaux · bientôt disponible</span></p>
+  <section class="comite" aria-label="Le comité">
+    <details>
+      <summary>
+        Le comité
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <ul class="comite-liste">
+        <li><img src="comite/fabienne-vanmeerbeek.jpg" width="320" height="320" alt="" loading="lazy"><span>Fabienne<br>Vanmeerbeek</span></li>
+        <li><span class="comite-initiales" aria-hidden="true">VD</span><span>Vincent<br>Delvaux</span></li>
+        <li><span class="comite-initiales" aria-hidden="true">FD</span><span>Francis<br>Douws</span></li>
+        <li><img src="comite/vincent-schoebrechts.jpg" width="320" height="320" alt="" loading="lazy"><span>Vincent<br>Schoebrechts</span></li>
+        <li><img src="comite/luc-pinsart.jpg" width="320" height="320" alt="" loading="lazy"><span>Luc<br>Pinsart</span></li>
+      </ul>
+    </details>
   </section>
 
   <footer>
