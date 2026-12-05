@@ -1,0 +1,25 @@
+{
+  "avis": [
+    {
+      "titre": "Éradication des nuisibles mardi 8 et mardi 29 décembre, dès 7 h.",
+      "texte": "Accès aux appartements obligatoire ; bailleurs, prévenez vos locataires.",
+      "contact": {
+        "nom": "M. Wegnez",
+        "telephone": "0496 02 83 10"
+      },
+      "source": "Avis du syndic E.P.I. du 5 décembre 2026",
+      "afficherJusquau": "2026-12-08"
+    },
+    {
+      "titre": "Éradication des nuisibles mardi 29 décembre, dès 7 h.",
+      "texte": "Accès aux appartements obligatoire ; bailleurs, prévenez vos locataires.",
+      "contact": {
+        "nom": "M. Wegnez",
+        "telephone": "0496 02 83 10"
+      },
+      "source": "Avis du syndic E.P.I. du 5 décembre 2026",
+      "afficherDu": "2026-12-09",
+      "afficherJusquau": "2026-12-29"
+    }
+  ]
+}

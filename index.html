@@ -77,6 +77,15 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 .badge { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px; background: #f4e3bf; color: #6b4300; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .badge svg { width: .95rem; height: .95rem; }
 
+/* Avis aux occupants : une bande courte en haut de page */
+.avis { display: flex; flex-direction: column; gap: .6rem; }
+.avis[hidden] { display: none; }
+.avis-ligne { margin: 0; display: flex; gap: .7rem; align-items: flex-start; padding: .75rem 1rem; border-radius: .75rem; background: #f8e9e4; border: 1px solid #ecc9bd; font-size: 1rem; line-height: 1.45; }
+.avis-ligne svg { width: 1.3rem; height: 1.3rem; flex: none; margin-top: .1rem; color: #a13d2b; }
+.avis-ligne strong { color: #6e2414; font-weight: 700; }
+.avis-ligne a { color: #6e2414; font-weight: 600; white-space: nowrap; }
+.avis-ligne a:focus-visible { outline: 3px solid var(--laiton); outline-offset: 2px; border-radius: 2px; }
+
 footer { margin-top: .5rem; padding-top: 1.2rem; border-top: 1px solid var(--filet); text-align: center; font-size: .9rem; color: var(--encre-douce); }
 footer p { margin: .2rem 0; }
 
@@ -90,6 +99,8 @@ footer p { margin: .2rem 0; }
 </head>
 <body>
 <main class="page">
+
+  <section class="avis" id="avis" aria-label="Avis aux occupants" hidden></section>
 
   <header class="entete">
     <div class="entete-texte">
@@ -205,5 +216,50 @@ footer p { margin: .2rem 0; }
   </footer>
 
 </main>
+<template id="icone-avis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.5h.01"/></svg></template>
+<script>
+// Avis aux occupants : lus dans avis.json, affichés du jour « afficherDu » au jour « afficherJusquau » inclus.
+(function () {
+  var zone = document.getElementById('avis');
+  if (!zone || !window.fetch) return;
+  var d = new Date();
+  var aujourdhui = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  var icone = document.getElementById('icone-avis');
+  function lienTelephone(numero) {
+    var chiffres = numero.replace(/[^\d+]/g, '');
+    return 'tel:' + (chiffres.charAt(0) === '0' ? '+32' + chiffres.slice(1) : chiffres);
+  }
+  fetch('avis.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (donnees) {
+      var liste = ((donnees && donnees.avis) || []).filter(function (a) {
+        return a && a.titre && (!a.afficherDu || a.afficherDu <= aujourdhui) && (!a.afficherJusquau || a.afficherJusquau >= aujourdhui);
+      });
+      liste.forEach(function (a) {
+        var p = document.createElement('p');
+        p.className = 'avis-ligne';
+        if (icone) p.appendChild(icone.content.cloneNode(true));
+        var corps = document.createElement('span');
+        var titre = document.createElement('strong');
+        titre.textContent = a.titre;
+        corps.appendChild(titre);
+        if (a.texte) corps.appendChild(document.createTextNode(' ' + a.texte));
+        if (a.contact && a.contact.telephone) {
+          corps.appendChild(document.createTextNode(' ' + (a.contact.nom ? a.contact.nom + ' : ' : 'Contact : ')));
+          var lien = document.createElement('a');
+          lien.href = lienTelephone(a.contact.telephone);
+          lien.textContent = a.contact.telephone;
+          corps.appendChild(lien);
+          corps.appendChild(document.createTextNode('.'));
+        }
+        if (a.source) p.title = a.source;
+        p.appendChild(corps);
+        zone.appendChild(p);
+      });
+      if (liste.length) zone.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
