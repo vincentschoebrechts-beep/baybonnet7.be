@@ -48,7 +48,6 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 /* Photo */
 .photo { margin: 0; }
 .photo img { display: block; width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 1px 2px rgba(31, 36, 48, .08), 0 12px 30px rgba(31, 36, 48, .12); }
-.photo figcaption { margin-top: .6rem; font-size: .9rem; color: var(--encre-douce); text-align: center; }
 
 /* Boutons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .8rem 1.4rem; border-radius: .75rem; font-family: var(--sans); font-size: 1.05rem; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: background-color .15s, color .15s, border-color .15s; }
@@ -81,7 +80,6 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 .comite details[open] summary svg { transform: rotate(180deg); }
 .comite-liste { list-style: none; margin: 0; padding: .4rem 1rem 1.6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.6rem, 1fr)); gap: 1.3rem .5rem; }
 .comite-liste li { display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; font-size: .95rem; font-weight: 600; line-height: 1.25; }
-.comite-initiales { display: flex; align-items: center; justify-content: center; width: 5rem; height: 5rem; border-radius: 50%; border: 2px solid var(--laiton); background: #2a3754; color: #d9bf8c; font-family: var(--serif); font-size: 1.9rem; font-style: italic; letter-spacing: .02em; }
 .comite-liste img { display: block; width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--laiton); background: #2a3754; }
 
 /* Avis aux occupants : une bande courte en haut de page */
@@ -101,7 +99,7 @@ footer p { margin: .2rem 0; }
   .ag { padding: 2rem 2.2rem 1.8rem; }
   .ag::before { left: 2.2rem; right: 2.2rem; }
 }
-@media (min-width: 40rem) { .comite-liste img, .comite-initiales { width: 5.75rem; height: 5.75rem; } }
+@media (min-width: 40rem) { .comite-liste img { width: 5.75rem; height: 5.75rem; } }
 @media (prefers-reduced-motion: reduce) { .btn, .comite summary, .comite summary svg { transition: none; } }
 </style>
 </head>
@@ -183,7 +181,6 @@ footer p { margin: .2rem 0; }
 
   <figure class="photo">
     <img src="residence-1600.jpg" srcset="residence-900.jpg 900w, residence-1600.jpg 1600w" sizes="(min-width: 46rem) 43.5rem, 100vw" width="1600" height="1200" alt="La résidence Henri Vieuxtemps : un immeuble de huit étages à balcons, entouré d'arbres et d'un parking, sous un ciel bleu.">
-    <figcaption>La résidence, côté parking</figcaption>
   </figure>
 
   <section aria-label="Offres des syndics">
@@ -219,8 +216,8 @@ footer p { margin: .2rem 0; }
       </summary>
       <ul class="comite-liste">
         <li><img src="comite/fabienne-vanmeerbeek.jpg" width="320" height="320" alt="" loading="lazy"><span>Fabienne<br>Vanmeerbeek</span></li>
-        <li><span class="comite-initiales" aria-hidden="true">VD</span><span>Vincent<br>Delvaux</span></li>
-        <li><span class="comite-initiales" aria-hidden="true">FD</span><span>Francis<br>Douws</span></li>
+        <li><img src="comite/vincent-delvaux.jpg" width="320" height="320" alt="" loading="lazy"><span>Vincent<br>Delvaux</span></li>
+        <li><img src="comite/francis-douws.jpg" width="320" height="320" alt="" loading="lazy"><span>Francis<br>Douws</span></li>
         <li><img src="comite/vincent-schoebrechts.jpg" width="320" height="320" alt="" loading="lazy"><span>Vincent<br>Schoebrechts</span></li>
         <li><img src="comite/luc-pinsart.jpg" width="320" height="320" alt="" loading="lazy"><span>Luc<br>Pinsart</span></li>
       </ul>
