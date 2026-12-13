@@ -83,8 +83,7 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 .comite-liste img { display: block; width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--laiton); background: #2a3754; }
 
 /* Mode fêtes (activé par le script sous le comité, du 1er décembre au 6 janvier) */
-.comite-photo { position: relative; display: block; }
-.bonnet, .fetes-voeux { display: none; }
+.fetes-voeux { display: none; }
 .fetes .comite details { position: relative; }
 .fetes .comite details::before, .fetes .comite details::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .fetes .comite details::before { opacity: .55; background-size: 200px 200px; animation: neige 16s linear infinite;
@@ -94,15 +93,13 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 @keyframes neige { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 40px 200px, 40px 200px, 40px 200px, 40px 200px, 40px 200px; } }
 @keyframes neige-lente { from { background-position: 0 0, 0 0, 0 0; } to { background-position: -26px 130px, -26px 130px, -26px 130px; } }
 .fetes .comite summary, .fetes .fetes-voeux, .fetes .comite-liste { position: relative; z-index: 1; }
-.fetes .fetes-voeux { display: block; text-align: center; padding: 0 1.2rem .2rem; }
+.fetes .fetes-voeux { display: block; text-align: center; padding: 0 1.2rem 1rem; }
 .fetes-titre { margin: 0; display: flex; align-items: center; justify-content: center; gap: .6rem; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(2.3rem, 8vw, 3.1rem); line-height: 1; color: #e8c987; }
 .fetes-titre svg { width: 1.1rem; height: 1.1rem; flex: none; color: #e8c987; }
 .fetes-texte { margin: .6rem auto 0; max-width: 30rem; font-size: 1.05rem; line-height: 1.45; color: #ece6d9; }
-.fetes .comite-liste { padding-top: 2.6rem; row-gap: 3rem; }
 .comite-liste { display: flex; flex-wrap: wrap; justify-content: center; }
 .comite-liste li { flex: 0 0 calc((100% - 1rem) / 3); }
 @media (min-width: 40rem) { .comite-liste li { flex-basis: calc((100% - 2rem) / 5); } }
-.fetes .bonnet { display: block; position: absolute; left: var(--bx); top: var(--by); width: calc(var(--bs) * 1.2); aspect-ratio: 120 / 100; transform: translate(-50%, -94%) rotate(var(--br)); transform-origin: 50% 94%; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
 @media (prefers-reduced-motion: reduce) { .fetes .comite details::before, .fetes .comite details::after { animation: none; } }
 
 /* Avis aux occupants : une bande courte en haut de page */
@@ -242,28 +239,16 @@ footer p { margin: .2rem 0; }
         <p class="fetes-texte">Le comité vous souhaite de belles fêtes de fin d’année et une heureuse année 2027.</p>
       </div>
       <ul class="comite-liste">
-        <li><span class="comite-photo" style="--bx: 48%; --by: 22%; --bs: 62%; --br: -8deg"><img src="comite/fabienne-vanmeerbeek.jpg" width="320" height="320" alt="" loading="lazy"><svg class="bonnet" aria-hidden="true" focusable="false"><use href="#bonnet"></use></svg></span><span>Fabienne<br>Vanmeerbeek</span></li>
-        <li><span class="comite-photo" style="--bx: 50%; --by: 29%; --bs: 44%; --br: 8deg"><img src="comite/vincent-delvaux.jpg" width="320" height="320" alt="" loading="lazy"><svg class="bonnet" aria-hidden="true" focusable="false"><use href="#bonnet"></use></svg></span><span>Vincent<br>Delvaux</span></li>
-        <li><span class="comite-photo" style="--bx: 53%; --by: 28%; --bs: 42%; --br: -6deg"><img src="comite/francis-douws.jpg" width="320" height="320" alt="" loading="lazy"><svg class="bonnet" aria-hidden="true" focusable="false"><use href="#bonnet"></use></svg></span><span>Francis<br>Douws</span></li>
-        <li><span class="comite-photo" style="--bx: 41%; --by: 31%; --bs: 28%; --br: 6deg"><img src="comite/vincent-schoebrechts.jpg" width="320" height="320" alt="" loading="lazy"><svg class="bonnet" aria-hidden="true" focusable="false"><use href="#bonnet"></use></svg></span><span>Vincent<br>Schoebrechts</span></li>
-        <li><span class="comite-photo" style="--bx: 47%; --by: 25%; --bs: 58%; --br: -8deg"><img src="comite/luc-pinsart.jpg" width="320" height="320" alt="" loading="lazy"><svg class="bonnet" aria-hidden="true" focusable="false"><use href="#bonnet"></use></svg></span><span>Luc<br>Pinsart</span></li>
+        <li><img src="comite/fabienne-vanmeerbeek.jpg" width="320" height="320" alt="" loading="lazy"><span>Fabienne<br>Vanmeerbeek</span></li>
+        <li><img src="comite/vincent-delvaux.jpg" width="320" height="320" alt="" loading="lazy"><span>Vincent<br>Delvaux</span></li>
+        <li><img src="comite/francis-douws.jpg" width="320" height="320" alt="" loading="lazy"><span>Francis<br>Douws</span></li>
+        <li><img src="comite/vincent-schoebrechts.jpg" width="320" height="320" alt="" loading="lazy"><span>Vincent<br>Schoebrechts</span></li>
+        <li><img src="comite/luc-pinsart.jpg" width="320" height="320" alt="" loading="lazy"><span>Luc<br>Pinsart</span></li>
       </ul>
     </details>
   </section>
-  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="bonnet" viewBox="0 0 120 100">
-        <path d="M22 80 C26 48 44 20 74 12 C92 8 106 16 110 30 C100 26 92 28 88 34 C94 48 98 64 98 80 Z" fill="#c8312b"/>
-        <path d="M88 34 C94 48 98 64 98 80 L84 80 C86 62 84 46 80 38 Z" fill="#9f231f"/>
-        <rect x="10" y="72" width="100" height="22" rx="11" fill="#fbf8f1"/>
-        <path d="M16 88 Q60 96 104 88" stroke="#ddd3c2" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="110" cy="32" r="11" fill="#fbf8f1"/>
-        <circle cx="113" cy="35" r="5" fill="#e6dfd0"/>
-      </symbol>
-    </defs>
-  </svg>
   <script>
-  // Mode fêtes : vœux, neige, bonnets et comité déplié en haut de page, du 1er décembre au 6 janvier inclus.
+  // Mode fêtes : vœux, neige et comité déplié en haut de page, du 1er décembre au 6 janvier inclus.
   (function () {
     var DU = '2026-12-01', AU = '2027-01-06';
     var d = new Date();
