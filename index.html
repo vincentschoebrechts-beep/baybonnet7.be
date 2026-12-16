@@ -57,6 +57,8 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 .btn-principal:focus-visible, .btn-secondaire:focus-visible { outline: 3px solid var(--laiton); outline-offset: 3px; }
 .btn-secondaire { background: transparent; color: var(--nuit); border-color: var(--nuit); }
 .btn-secondaire:hover { background: var(--nuit); color: var(--papier); }
+.acces-documents .btn-secondaire { width: 100%; margin-top: .75rem; text-align: center; }
+.acces-documents .btn-secondaire svg { width: 1.25rem; height: 1.25rem; flex: none; }
 .aide { margin: .6rem 0 0; text-align: center; font-size: .95rem; color: var(--encre-douce); }
 
 /* Assemblée générale */
@@ -203,10 +205,14 @@ footer p { margin: .2rem 0; }
     <img src="residence-1600.jpg" srcset="residence-900.jpg 900w, residence-1600.jpg 1600w" sizes="(min-width: 46rem) 43.5rem, 100vw" width="1600" height="1200" alt="La résidence Henri Vieuxtemps : un immeuble de huit étages à balcons, entouré d'arbres et d'un parking, sous un ciel bleu.">
   </figure>
 
-  <section aria-label="Offres des syndics">
+  <section class="acces-documents" aria-label="Offres des syndics et documents de la résidence">
     <a class="btn btn-principal" href="https://greenserver.be/files/?lang=fr" data-goatcounter-click="clic-offres" data-goatcounter-title="Clic : consulter les offres">
       Consulter les offres des syndics
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="btn btn-secondaire" href="https://greenserver.be/files/?lang=fr" data-goatcounter-click="clic-documents" data-goatcounter-title="Clic : documents de la résidence">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      Documents de la résidence
     </a>
     <p class="aide">Mot de passe : voir l’affiche dans le hall de l’immeuble.</p>
   </section>
