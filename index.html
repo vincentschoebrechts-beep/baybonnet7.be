@@ -104,6 +104,18 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 @media (min-width: 40rem) { .comite-liste li { flex-basis: calc((100% - 2rem) / 5); } }
 @media (prefers-reduced-motion: reduce) { .fetes .comite details::before, .fetes .comite details::after { animation: none; } }
 
+/* Le chantier en photos */
+.chantier { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .9rem 1rem; padding: .9rem; background: var(--carte); border: 1px solid var(--filet); border-radius: 1rem; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.chantier:hover { border-color: var(--nuit); box-shadow: 0 6px 18px rgba(31, 36, 48, .1); }
+.chantier:focus-visible { outline: 3px solid var(--laiton); outline-offset: 3px; }
+.chantier-photos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.chantier-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .6rem; background: #ddd5c4; }
+.chantier-texte { padding: 0 .2rem; }
+.chantier-titre { display: block; font-weight: 700; font-size: 1.2rem; color: var(--nuit); }
+.chantier-meta { display: block; font-size: .95rem; color: var(--encre-douce); }
+.chantier-fleche { width: 1.4rem; height: 1.4rem; color: var(--nuit); margin-right: .3rem; }
+@media (prefers-reduced-motion: reduce) { .chantier { transition: none; } }
+
 /* Avis aux occupants : une bande courte en haut de page */
 .avis { display: flex; flex-direction: column; gap: .6rem; }
 .avis[hidden] { display: none; }
@@ -232,6 +244,21 @@ footer p { margin: .2rem 0; }
         Ajouter à mon agenda
       </a>
     </div>
+  </section>
+
+  <section aria-label="Le chantier en photos">
+    <a class="chantier" href="travaux/" data-goatcounter-click="clic-chantier" data-goatcounter-title="Clic : le chantier en photos">
+      <span class="chantier-photos" aria-hidden="true">
+        <img src="travaux/photos/2026-10-09-facade-filets.jpg" width="470" height="352" alt="" loading="lazy">
+        <img src="travaux/photos/2026-10-28-vue-sur-le-parc.jpg" width="470" height="352" alt="" loading="lazy">
+        <img src="travaux/photos/2026-10-28-ouvriers-coursive.jpg" width="470" height="352" alt="" loading="lazy">
+      </span>
+      <span class="chantier-texte">
+        <span class="chantier-titre">Le chantier en photos</span>
+        <span class="chantier-meta">19 photos de la rénovation, d’août à novembre 2026</span>
+      </span>
+      <svg class="chantier-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </section>
 
   <section class="comite" aria-label="Le comité">
