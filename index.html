@@ -108,12 +108,6 @@ h1 { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 600;
 .chantier { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .9rem 1rem; padding: .9rem; background: var(--carte); border: 1px solid var(--filet); border-radius: 1rem; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
 .chantier:hover { border-color: var(--nuit); box-shadow: 0 6px 18px rgba(31, 36, 48, .1); }
 .chantier:focus-visible { outline: 3px solid var(--laiton); outline-offset: 3px; }
-.chantier-bientot { grid-template-columns: auto 1fr; border-style: dashed; cursor: default; }
-.chantier-bientot:hover { border-color: var(--filet); box-shadow: none; }
-.chantier-icone { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: .7rem; background: var(--nuit); color: var(--papier); }
-.chantier-icone svg { width: 1.5rem; height: 1.5rem; }
-.badge-travaux { display: inline-flex; align-items: center; gap: .3rem; margin-left: .3rem; padding: .1rem .55rem .1rem .4rem; border-radius: 999px; background: #fbe3b0; color: #5e3f00; font-size: .8rem; font-weight: 700; letter-spacing: .02em; vertical-align: .15em; white-space: nowrap; }
-.badge-travaux svg { width: .95rem; height: .95rem; flex: none; }
 .chantier-photos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .chantier-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .6rem; background: #ddd5c4; }
 .chantier-texte { padding: 0 .2rem; }
@@ -253,13 +247,18 @@ footer p { margin: .2rem 0; }
   </section>
 
   <section aria-label="Le chantier en photos">
-    <div class="chantier chantier-bientot">
-      <span class="chantier-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
-      <span class="chantier-texte">
-        <span class="chantier-titre">Le chantier en photos <span class="badge-travaux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6l5.2 15H5z" fill="#e8742b"/><path d="M8.6 8.5h6.8l1 3H7.6zM6.7 14h10.6l1 3H5.7z" fill="#fff8ec"/><rect x="3" y="18" width="18" height="3" rx="1" fill="#5e3f00"/></svg>En construction</span></span>
-        <span class="chantier-meta">Les photos de la rénovation seront bientôt disponibles.</span>
+    <a class="chantier" href="travaux/" data-goatcounter-click="clic-chantier" data-goatcounter-title="Clic : le chantier en photos">
+      <span class="chantier-photos" aria-hidden="true">
+        <img src="travaux/photos/2026-10-09-facade-filets.jpg" width="470" height="352" alt="" loading="lazy">
+        <img src="travaux/photos/2026-10-28-vue-sur-le-parc.jpg" width="470" height="352" alt="" loading="lazy">
+        <img src="travaux/photos/2026-10-28-ouvriers-coursive.jpg" width="470" height="352" alt="" loading="lazy">
       </span>
-    </div>
+      <span class="chantier-texte">
+        <span class="chantier-titre">Le chantier en photos</span>
+        <span class="chantier-meta">19 photos de la rénovation, d’août à novembre 2026</span>
+      </span>
+      <svg class="chantier-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </section>
 
   <section class="comite" aria-label="Le comité">
